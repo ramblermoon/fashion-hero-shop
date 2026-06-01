@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Product, ProductColor } from "@/types";
 import { StarIcon } from "@/components/icons";
 import { ColorSwatches } from "@/components/color-swatches";
-import { SizeSelector } from "@/components/size-selector";
+import { FitAdviceWidget } from "@/components/fit-advice-widget";
 import { useCart } from "@/components/cart-provider";
 import { WishlistButton } from "@/components/wishlist-button";
 import { getSellerById } from "@/data/sellers";
@@ -156,11 +156,12 @@ export function ProductInfo({ product }: ProductInfoProps) {
         onSelect={setSelectedColor}
       />
 
-      {/* Size selector */}
-      <SizeSelector
+      {/* Size selector — fake-door fit-advice widget */}
+      <FitAdviceWidget
         sizes={product.sizes}
         selectedSize={selectedSize}
         onSelect={setSelectedSize}
+        productCategory={product.productCategory}
       />
 
       {/* Add to cart — prominent dark button */}
